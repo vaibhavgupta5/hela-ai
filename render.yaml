@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: hela-ai-agent
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0 # README mentions Python 3.11+
+      - key: STREAMLIT_SERVER_HEADLESS
+        value: "true"
+      - key: STREAMLIT_SERVER_PORT
+        value: "10000" # Default for Render web services if not using $PORT directly in startCommand
+      - key: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+        value: "false"
